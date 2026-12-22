@@ -1,8 +1,8 @@
 # Aloud — Tiny Local Web Page Reader
 
-A tiny, ultra-fast Chrome / Brave extension that reads web pages aloud natively inside your browser using [mesm-tts](https://huggingface.co/mesmertech/mesm-tts) WebAssembly voices.
+A Chrome / Brave extension that reads web pages aloud with surprisingly natural, clear neural voices—running natively inside your browser via [mesm-tts](https://huggingface.co/mesmertech/mesm-tts) WebAssembly.
 
-Runs 100% locally on your machine with zero servers, zero API keys, zero accounts, and zero network calls while reading. Voice models are as small as 0.6–1.9 MB (downloaded once from Hugging Face and cached offline), synthesize hundreds of times faster than real time on a single CPU core, and use ~10 MB of RAM while automatically freeing memory when idle.
+It sounds miles better than built-in robotic browser voices while staying tiny and fast: 0.6–6.9 MB voice models (distilled from Kokoro-82M and Phonon), ~10 MB RAM, zero servers, zero API keys, and zero network calls while reading.
 
 ## Features
 

@@ -8,7 +8,7 @@ Paste these into the Chrome Web Store Developer Dashboard. Upload `store/aloud-0
 `Aloud: Tiny Local Web Page Reader`
 
 **Summary** (from `manifest.json`, 124/132 chars):
-`Tiny, fast offline read-aloud in your browser. Runs locally via WebAssembly—sub-2 MB voices, zero servers, no network calls.`
+`Natural, clear offline read-aloud right in your browser. Tiny local WebAssembly voices—fast, zero servers, no network calls.`
 
 **Category**: Accessibility *(or Productivity → Tools)*
 
@@ -17,14 +17,14 @@ Paste these into the Chrome Web Store Developer Dashboard. Upload `store/aloud-0
 **Description**:
 
 ```
-Listen to any web page aloud—completely local, native in your browser, ridiculously tiny, and fast.
+Listen to any web page aloud with natural, clear neural voices—running completely locally in your browser, with zero servers and zero network calls while reading.
 
-Aloud runs neural text-to-speech directly inside your browser via WebAssembly (powered by mesm-tts). No backend server, no cloud API, no account, and zero network calls while reading. Once a tiny voice model (as small as 0.6 MB) is cached in your browser, everything runs 100% offline.
+Most offline browser readers sound robotic, and most good-sounding ones send your pages to a paid cloud API. Aloud gives you genuinely pleasant, expressive neural speech (powered by mesm-tts models distilled from Kokoro-82M and Phonon) right inside your browser tab via WebAssembly. Once a tiny voice model (0.6–6.9 MB) is cached once in your browser, everything runs 100% offline.
 
 WHY ALOUD
-• Runs natively in your browser: powered by a tiny ~40 KB WebAssembly SIMD engine—works across Chrome, Brave, Edge, and other Chromium browsers with zero setup.
-• Absurdly tiny & efficient: Heart voice models are just 0.6 to 1.9 MB and use around 10 MB of RAM.
-• Blazingly fast: starts speaking almost immediately and streams ahead in a background Web Worker without slowing down your tab.
+• Surprisingly natural voice quality: crisp, expressive neural voices with smooth phrasing and natural pauses—not robotic system speech.
+• Runs natively in your browser: powered by a tiny ~40 KB WebAssembly SIMD engine that works across Chrome, Brave, Edge, and other Chromium browsers with zero setup.
+• Tiny, fast & lightweight: Heart voices are just 0.6 to 1.9 MB, use ~10 MB of RAM, and start speaking almost immediately in a background Web Worker.
 • Zero network calls while reading: your pages never leave your machine. No server, no API key, no subscription, no telemetry.
 • Zero idle RAM: automatically shuts down its background audio worker when you stop listening.
 
