@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Aloud: Tiny Local Web Page Reader",
+  "name": "Aloud: Super-Light Local Web Page Reader",
   "version": "0.1.0",
-  "description": "Natural, clear offline read-aloud right in your browser. Tiny local WebAssembly voices—fast, zero servers, no network calls.",
+  "description": "Super-light, local read-aloud in your browser. Natural offline WebAssembly voices—sub-2 MB, fast, no servers or network calls.",
   "permissions": ["offscreen", "storage", "scripting", "activeTab", "unlimitedStorage"],
   "host_permissions": ["https://huggingface.co/*", "https://*.hf.co/*"],
   "background": { "service_worker": "background.js" },

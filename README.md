@@ -1,4 +1,4 @@
-# Aloud — Tiny Local Web Page Reader
+# Aloud — Super-Light Local Web Page Reader
 
 A Chrome / Brave extension that reads web pages aloud with surprisingly natural, clear neural voices—running natively inside your browser via [mesm-tts](https://huggingface.co/mesmertech/mesm-tts) WebAssembly.
 

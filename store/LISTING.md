@@ -5,10 +5,10 @@ Paste these into the Chrome Web Store Developer Dashboard. Upload `store/aloud-0
 ## Store listing tab
 
 **Name** (from `manifest.json`):
-`Aloud: Tiny Local Web Page Reader`
+`Aloud: Super-Light Local Web Page Reader`
 
-**Summary** (from `manifest.json`, 124/132 chars):
-`Natural, clear offline read-aloud right in your browser. Tiny local WebAssembly voices—fast, zero servers, no network calls.`
+**Summary** (from `manifest.json`, 126/132 chars):
+`Super-light, local read-aloud in your browser. Natural offline WebAssembly voices—sub-2 MB, fast, no servers or network calls.`
 
 **Category**: Accessibility *(or Productivity → Tools)*
 
@@ -17,7 +17,7 @@ Paste these into the Chrome Web Store Developer Dashboard. Upload `store/aloud-0
 **Description**:
 
 ```
-Listen to any web page aloud with natural, clear neural voices—running completely locally in your browser, with zero servers and zero network calls while reading.
+Super-light, local read-aloud with natural, clear neural voices—running natively in your browser with zero servers and zero network calls while reading.
 
 Most offline browser readers sound robotic, and most good-sounding ones send your pages to a paid cloud API. Aloud gives you genuinely pleasant, expressive neural speech (powered by mesm-tts models distilled from Kokoro-82M and Phonon) right inside your browser tab via WebAssembly. Once a tiny voice model (0.6–6.9 MB) is cached once in your browser, everything runs 100% offline.
 
