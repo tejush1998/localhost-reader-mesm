@@ -1,0 +1,50 @@
+# Localhost Reader (mesm-tts)
+
+A Chrome / Brave extension that reads web pages aloud completely inside your browser using [mesm-tts](https://huggingface.co/mesmertech/mesm-tts) WebAssembly voices.
+
+No backend server, no API key, no account, and no text leaves your browser. Voice models are 0.6–6.9 MB, downloaded once from Hugging Face and cached locally.
+
+## Features
+
+- **One-click reading on any page:** Click the toolbar icon to start reading the current page, or click again to play/pause.
+- **Clean article extraction:** Uses [Defuddle](https://github.com/kepano/defuddle) locally to strip navigation and clutter, replaces long code blocks with *"There's a code example here."*, and drops footnote superscripts.
+- **Spoken-text cleanup:** Offline rule-based pass formats URLs, years, currency, abbreviations, ranges, snake_case/camelCase identifiers, and common acronyms (`AI`, `GPU`, `API`, etc.) so they sound natural instead of garbled.
+- **Floating player bar:** Pill-shaped Shadow DOM seek bar with buffered-audio progress, ±10 s skip buttons, playback speed (`0.8x`–`2x`), and `←` / `→` keyboard shortcuts (±5 s).
+- **Tiny footprint, zero idle RAM:** Runs synthesis in a Web Worker inside an MV3 offscreen document and automatically closes the offscreen document after idle time to free memory.
+- **Optional localhost auto-read:** Can automatically start reading `localhost` / `127.0.0.1` pages on load (off by default, toggleable in Settings).
+
+## Voices
+
+| Voice ID | Description | Engine | Download |
+|---|---|---|---|
+| `heart_v2g` | Heart — Best quality (female, US, default) | pdn-v3 (Heart) | 1.9 MB |
+| `heart_v3` | Heart — Balanced (female, US) | pdn-v3 (Heart) | 0.9 MB |
+| `heart_v4` | Heart — Fastest / tiniest (female, US) | pdn-v3 (Heart) | 0.6 MB |
+| `wren` | Wren — Built-in (female, US) | pv (Phonon) | 5.8 MB |
+| `everly` | Everly — Soft (female, US) | pv (Phonon) | 5.8 MB |
+| `hadley` | Hadley — Calm (female, US) | pv (Phonon) | 5.8 MB |
+| `bryony` | Bryony — Warm (female, UK) | pv (Phonon) | 5.8 MB |
+| `maeve` | Maeve — Bright (female, UK) | pv (Phonon) | 5.8 MB |
+| `miles` | Miles — Resonant (male, US) | pv (Phonon) | 5.8 MB |
+| `trevor` | Trevor — Lively (male, US) | pv (Phonon) | 5.8 MB |
+| `edwin` | Edwin — Crisp (male, UK) | pv (Phonon) | 6.9 MB |
+| `hugh` | Hugh — Gentle (male, UK) | pv (Phonon) | 5.8 MB |
+
+## Build and load unpacked
+
+```bash
+npm install
+npm run build
+```
+
+Then open `chrome://extensions` (or `brave://extensions`), turn on **Developer mode**, click **Load unpacked**, and pick the `dist/` folder.
+
+## Privacy
+
+Everything runs locally in your browser. Page content is never uploaded anywhere. The only external network request is a one-time download of the selected `.pdn` voice weights from Hugging Face. See [PRIVACY.md](PRIVACY.md).
+
+## Credits and licenses
+
+- Extension code: MIT ([LICENSE](LICENSE))
+- Bundled `mesm-tts` WebAssembly engine, PLX2 lexicon, and tokenizer (`vendor/mesm/`): Apache-2.0 (see [vendor/mesm/v3/LICENSES.md](vendor/mesm/v3/LICENSES.md))
+- Article extraction: [Defuddle](https://github.com/kepano/defuddle)
