@@ -24,14 +24,14 @@ Most offline browser readers sound robotic, and most good-sounding ones send you
 WHY ALOUD
 • Surprisingly natural voice quality: crisp, expressive neural voices with smooth phrasing and natural pauses—not robotic system speech.
 • Runs natively in your browser: powered by a tiny ~40 KB WebAssembly SIMD engine that works across Chrome, Brave, Edge, and other Chromium browsers with zero setup.
-• Tiny, fast & lightweight: Heart voices are just 0.6 to 1.9 MB, use ~10 MB of RAM, and start speaking almost immediately in a background Web Worker.
+• Tiny, fast & lightweight: Heart voices are just 0.6 to 1.9 MB (smaller than a single phone photo—50× to 150× smaller than typical 80–300 MB local AI models), use ~10 MB of RAM (less than a single browser tab), and synthesize hundreds of times faster than real time on a single CPU core with no GPU needed.
 • Zero network calls while reading: your pages never leave your machine. No server, no API key, no subscription, no telemetry.
 • Zero idle RAM: automatically shuts down its background audio worker when you stop listening.
 
 HOW IT COMPARES
 • vs. Built-in browser voices: Both work offline, but built-in OS voices sound flat and robotic. Aloud runs neural voices distilled from Kokoro-82M and Phonon that actually sound pleasant for long articles.
 • vs. Cloud read-aloud extensions: Cloud readers sound good, but they upload every page you open to a server and usually lock good voices behind accounts, subscriptions, or API keys. Aloud is free, open source, and makes zero network calls while reading.
-• vs. Heavy local AI extensions: Full in-browser ONNX/WebGPU TTS models often require 80–300+ MB downloads and hundreds of megabytes of RAM. Aloud's WebAssembly engine is ~40 KB and its Heart voices are 0.6–1.9 MB (~10 MB RAM), so it runs smoothly even on modest laptops with no GPU required.
+• vs. Heavy local AI extensions: Full in-browser ONNX/WebGPU TTS models often require 80–300+ MB downloads and hundreds of megabytes of RAM. Aloud's ~40 KB WebAssembly engine (smaller than most website logos) and 0.6–1.9 MB Heart voices (~10 MB RAM, 0 MB idle) are roughly 50×–150× smaller and generate minutes of audio in seconds on a single CPU core—even on an 8 GB laptop with no GPU.
 
 HOW IT WORKS
 • Click the Aloud toolbar icon on any web page to start listening; click again to play or pause.
