@@ -28,6 +28,11 @@ WHY ALOUD
 • Zero network calls while reading: your pages never leave your machine. No server, no API key, no subscription, no telemetry.
 • Zero idle RAM: automatically shuts down its background audio worker when you stop listening.
 
+HOW IT COMPARES
+• vs. Built-in browser voices: Both work offline, but built-in OS voices sound flat and robotic. Aloud runs neural voices distilled from Kokoro-82M and Phonon that actually sound pleasant for long articles.
+• vs. Cloud read-aloud extensions: Cloud readers sound good, but they upload every page you open to a server and usually lock good voices behind accounts, subscriptions, or API keys. Aloud is free, open source, and makes zero network calls while reading.
+• vs. Heavy local AI extensions: Full in-browser ONNX/WebGPU TTS models often require 80–300+ MB downloads and hundreds of megabytes of RAM. Aloud's WebAssembly engine is ~40 KB and its Heart voices are 0.6–1.9 MB (~10 MB RAM), so it runs smoothly even on modest laptops with no GPU required.
+
 HOW IT WORKS
 • Click the Aloud toolbar icon on any web page to start listening; click again to play or pause.
 • A clean floating player bar appears at the bottom of the page with a seek slider, buffered progress bar, and ±10 s skip buttons.

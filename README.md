@@ -4,6 +4,15 @@ A Chrome / Brave extension that reads web pages aloud with surprisingly natural,
 
 It sounds miles better than built-in robotic browser voices while staying tiny and fast: 0.6–6.9 MB voice models (distilled from Kokoro-82M and Phonon), ~10 MB RAM, zero servers, zero API keys, and zero network calls while reading.
 
+## How it compares
+
+| Approach | Voice quality | Works offline | Model / runtime size | RAM usage | Account / API key |
+|---|---|---|---|---|---|
+| **Aloud (`mesm-tts` WASM)** | Natural neural (Kokoro-82M / Phonon distilled) | Yes (after 1-time weight cache) | **0.6–6.9 MB** + ~40 KB WASM | **~10 MB** (0 MB idle) | None |
+| Built-in browser TTS (`speechSynthesis`) | Robotic / OS-dependent | Yes | Built-in | Low | None |
+| Cloud TTS extensions | Natural neural | No (uploads every page) | Server-side | Low | Usually required / paid |
+| Heavy local ONNX / WebGPU TTS | Natural neural | Yes | 80–300+ MB | Hundreds of MB | None |
+
 ## Features
 
 - **One-click reading on any page:** Click the toolbar icon to start reading the current page, or click again to play/pause.
