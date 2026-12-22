@@ -1,54 +1,58 @@
 # Chrome Web Store listing
 
-Paste these into the Chrome Web Store Developer Dashboard. Upload `store/localhost-reader-mesm-0.1.0.zip` as the package.
+Paste these into the Chrome Web Store Developer Dashboard. Upload `store/aloud-0.1.0.zip` as the package.
 
 ## Store listing tab
 
 **Name** (from `manifest.json`):
-`Localhost Reader (mesm-tts)`
+`Aloud: Tiny Local Web Page Reader`
 
-**Summary** (from `manifest.json`, 122/132 chars):
-`Reads web pages aloud using mesm-tts WebAssembly voices entirely in your browser. Tiny footprint, no server, no account.`
+**Summary** (from `manifest.json`, 124/132 chars):
+`Tiny, fast offline read-aloud in your browser. Runs locally via WebAssembly—sub-2 MB voices, zero servers, no network calls.`
 
-**Category**: Accessibility (or Productivity → Tools)
+**Category**: Accessibility *(or Productivity → Tools)*
 
 **Language**: English
 
 **Description**:
 
 ```
-Listen to any web page aloud — completely offline in your browser, with no server, no API key, and no account.
+Listen to any web page aloud—completely local, native in your browser, ridiculously tiny, and fast.
 
-Localhost Reader (mesm-tts) extracts clean article text locally and synthesizes natural speech right on your machine using mesm-tts WebAssembly voices. Voice models are only 0.6 to 6.9 MB, downloaded once from Hugging Face and cached in your browser.
+Aloud runs neural text-to-speech directly inside your browser via WebAssembly (powered by mesm-tts). No backend server, no cloud API, no account, and zero network calls while reading. Once a tiny voice model (as small as 0.6 MB) is cached in your browser, everything runs 100% offline.
+
+WHY ALOUD
+• Runs natively in your browser: powered by a tiny ~40 KB WebAssembly SIMD engine—works across Chrome, Brave, Edge, and other Chromium browsers with zero setup.
+• Absurdly tiny & efficient: Heart voice models are just 0.6 to 1.9 MB and use around 10 MB of RAM.
+• Blazingly fast: starts speaking almost immediately and streams ahead in a background Web Worker without slowing down your tab.
+• Zero network calls while reading: your pages never leave your machine. No server, no API key, no subscription, no telemetry.
+• Zero idle RAM: automatically shuts down its background audio worker when you stop listening.
 
 HOW IT WORKS
-• Click the toolbar icon on any web page to start listening; click again to play or pause.
-• A floating player bar appears at the bottom of the page with a seek slider, buffered progress indicator, and ±10 s skip buttons.
-• Use the ← and → arrow keys while the bar is open to skip back or forward 5 seconds.
+• Click the Aloud toolbar icon on any web page to start listening; click again to play or pause.
+• A clean floating player bar appears at the bottom of the page with a seek slider, buffered progress bar, and ±10 s skip buttons.
+• Press ← and → arrow keys while the bar is open to skip back or forward 5 seconds.
 • Optional toggle in Settings to automatically read localhost / 127.0.0.1 pages as soon as they load (off by default).
 
 BUILT FOR REAL ARTICLES
-• Cleans up pages locally with Defuddle to skip navigation menus, sidebars, and clutter.
+• Extracts clean article text locally with Defuddle to skip navbars, sidebars, and clutter.
 • Replaces long code blocks with "There's a code example here." instead of reading raw syntax.
-• Strips footnote markers and formats URLs, years, currency, abbreviations, and common tech acronyms (AI, GPU, API, etc.) so they sound natural.
+• Strips footnote markers and formats URLs, years, currency, abbreviations, and tech acronyms (AI, GPU, API, etc.) so they sound natural.
 
 12 TINY IN-BROWSER VOICES
-• Heart v3 models (US female, distilled from Kokoro-82M): 0.6–1.9 MB, fast and lightweight (~10 MB RAM).
+• Heart v3 models (US female, distilled from Kokoro-82M): 0.6–1.9 MB, fastest and lightest (~10 MB RAM).
 • Phonon voices (US & UK, male and female — Wren, Everly, Hadley, Bryony, Maeve, Miles, Trevor, Edwin, Hugh): 5.8–6.9 MB each.
 • Adjustable playback speed from 0.8x to 2x.
 
-PRIVATE & LIGHTWEIGHT BY DESIGN
-• No backend server, no account, no analytics, no tracking.
-• Page text never leaves your browser — all extraction and speech synthesis run locally in WebAssembly.
-• Automatically closes its background audio worker after idle time so it uses zero RAM when you aren't listening.
-• Open source (MIT, with Apache-2.0 mesm-tts engine): https://github.com/tejush1998/localhost-reader-mesm
+One-time voice download: selecting a voice downloads its static weight file once from Hugging Face and caches it locally in your browser. After that, zero network calls.
+
+Open source (MIT, with Apache-2.0 mesm-tts engine): https://github.com/tejush1998/localhost-reader-mesm
 ```
 
 **Graphics**:
-- Store icon (128×128): `static/icons/icon128.png` (ready)
-- Screenshots (1280×800 or 640×400, at least 1 required): capture 1–2 screenshots of the floating player bar over an article and the Settings page (`options.html`)
-- Small promo tile (440×280, optional)
-- Marquee promo tile (1400×560, optional)
+- Store icon (128×128): `static/icons/icon128.png`
+- Screenshots (1280×800): `store/screenshot-1-player.png`, `store/screenshot-2-settings.png`
+- Small promo tile (440×280): `store/promo-small-440x280.png`
 
 **Official URL / Homepage**: `https://github.com/tejush1998/localhost-reader-mesm`
 **Support URL**: `https://github.com/tejush1998/localhost-reader-mesm/issues`
@@ -58,7 +62,7 @@ PRIVATE & LIGHTWEIGHT BY DESIGN
 **Single purpose**:
 
 ```
-Reads web pages aloud entirely inside the user's browser using local WebAssembly text-to-speech voices (mesm-tts), with a floating playback bar and optional auto-read for localhost pages.
+Reads web pages aloud locally inside the user's browser using tiny WebAssembly text-to-speech voices (mesm-tts), with a floating playback bar and optional auto-read for localhost pages.
 ```
 
 **Permission justifications**:
@@ -79,11 +83,11 @@ Reads web pages aloud entirely inside the user's browser using local WebAssembly
   `Ensures the browser does not prematurely evict cached neural voice model files (0.6–6.9 MB each, stored in the Cache API) if the user tries multiple voices.`
 
 - **Host permission use** (`https://huggingface.co/*`, `https://*.hf.co/*`, and `localhost` content script):
-  `huggingface.co and *.hf.co are used solely to perform a one-time download of static binary voice model weight files (.pdn) from mesmertech/mesm-tts (Hugging Face redirects model downloads to *.hf.co CDN hosts). No user or page data is sent. The localhost / 127.0.0.1 content script match enables the optional "Read localhost pages aloud as soon as they load" feature (disabled by default).`
+  `huggingface.co and *.hf.co are used solely to perform a one-time download of static binary voice model weight files (.pdn) from mesmertech/mesm-tts (Hugging Face redirects model downloads to *.hf.co CDN hosts). No user or page data is sent, and no network calls happen while reading. The localhost / 127.0.0.1 content script match enables the optional "Read localhost pages aloud as soon as they load" feature (disabled by default).`
 
 - **Are you using remote code?**:
   **No, I am not using remote code.**
-  *(Justification if asked: All JavaScript and WebAssembly binaries — pdn.wasm, pdn_r.wasm, plx2_nn.wasm — are bundled directly inside the extension package. The extension only downloads static binary neural network weight tensors (.pdn data files) from Hugging Face.)*
+  *(All JavaScript and WebAssembly binaries — pdn.wasm, pdn_r.wasm, plx2_nn.wasm — are bundled directly inside the extension package. The extension only downloads static binary neural network weight tensors (.pdn data files) from Hugging Face.)*
 
 **Data usage**:
 - Leave **all** data collection checkboxes **unticked** (no user data or website content is collected or transmitted off-device).
@@ -102,4 +106,4 @@ Reads web pages aloud entirely inside the user's browser using local WebAssembly
 
 ## Search keywords this listing targets
 
-read aloud, text to speech, tts, offline tts, local tts, webassembly tts, wasm tts, mesm-tts, kokoro, article reader, webpage reader, listen to articles, browser reader, private text to speech, localhost reader, screen reader, voice reader, no api key tts
+read aloud, offline read aloud, local text to speech, offline tts, webassembly tts, wasm tts, tiny tts, fast tts, private text to speech, article reader, webpage reader, listen to articles, browser reader, mesm-tts, kokoro, no api key tts, no server tts

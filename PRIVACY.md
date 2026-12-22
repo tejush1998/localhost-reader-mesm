@@ -1,8 +1,8 @@
-# Localhost Reader (mesm-tts) privacy policy
+# Aloud privacy policy
 
 _Last updated: 22 December 2026_
 
-Localhost Reader (mesm-tts) has no server and no account. Its developer collects nothing: no analytics, no tracking, no telemetry, and no page content.
+Aloud (Localhost Reader / mesm-tts) has no server and no account. Its developer collects nothing: no analytics, no tracking, no telemetry, and no page content.
 
 ## What leaves your browser
 

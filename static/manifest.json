@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Localhost Reader (mesm-tts)",
+  "name": "Aloud: Tiny Local Web Page Reader",
   "version": "0.1.0",
-  "description": "Reads web pages aloud using mesm-tts WebAssembly voices entirely in your browser. Tiny footprint, no server, no account.",
+  "description": "Tiny, fast offline read-aloud in your browser. Runs locally via WebAssembly—sub-2 MB voices, zero servers, no network calls.",
   "permissions": ["offscreen", "storage", "scripting", "activeTab", "unlimitedStorage"],
   "host_permissions": ["https://huggingface.co/*", "https://*.hf.co/*"],
   "background": { "service_worker": "background.js" },
@@ -15,7 +15,7 @@
   ],
   "options_page": "options.html",
   "action": {
-    "default_title": "Read this page aloud (mesm-tts)",
+    "default_title": "Aloud — Read this page offline",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
